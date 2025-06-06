@@ -1,15 +1,15 @@
 import React from 'react';
 
 interface busdata {
-  next: any;
+  next: number;
   no: number;
   operator: string;
   duration_ms: number;
 }
 
 export default async function BusSchedule() {
-  let data = await fetch('https://arrivelah2.busrouter.sg/?id=60081');
-  let update = await data.json();
+  const data = await fetch('https://arrivelah2.busrouter.sg/?id=60081');
+  const update = await data.json();
 
   // Sort the services array by duration_ms before mapping
   update.services.sort((a: busdata, b: busdata) => a.next.duration_ms - b.next.duration_ms);

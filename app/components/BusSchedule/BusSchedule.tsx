@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 
 interface busdata {
-  next: any;
+  next: object;
   no: number;
   operator: string;
   duration_ms: number;

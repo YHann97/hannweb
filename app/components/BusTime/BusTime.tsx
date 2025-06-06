@@ -1,16 +1,9 @@
 'use server'
 import React from 'react'
 
-interface busdata {
-  no: number
-  operator: string
-  duration_ms: number
-}
-
-
 export default async function Page() {
-  let data = await fetch('https://arrivelah2.busrouter.sg/?id=61101',{ cache : 'no-store'})
-  let update = await data.json()
+  const data = await fetch('https://arrivelah2.busrouter.sg/?id=61101',{ cache : 'no-store'})
+  const update = await data.json()
   return (
     <div>
   <div className="stats shadow">
