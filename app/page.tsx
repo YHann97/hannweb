@@ -156,37 +156,37 @@ export default function Home() {
 <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
 <div className="carousel rounded-box">
   <div className="carousel-item">
-    <img class="object-fill h-30 w-96"
+    <img className="object-fill h-30 w-96"
       src="/img/Confucius.jpg"
       alt="Confucius" />
   </div>
   <div className="carousel-item">
-    <img class="object-fill h-30 w-96"
+    <img className="object-fill h-30 w-96"
       src="/img/Ship.jpg"
       alt="Ship" />
   </div>
   <div className="carousel-item">
-    <img class="object-fill h-30 w-96"
+    <img className="object-fill h-30 w-96"
       src="/img/VOBoys.jpg"
       alt="VO" />
   </div>
   <div className="carousel-item">
-    <img class="object-fill h-30 w-96"
+    <img className="object-fill h-30 w-96"
       src="/img/Russell.jpg"
       alt="Russell" />
   </div>
   <div className="carousel-item">
-    <img class="object-fill h-30 w-96"
+    <img className="object-fill h-30 w-96"
       src="/img/Farewell.jpg"
       alt="Farewell" />
   </div>
   <div className="carousel-item">
-    <img class="object-fill h-30 w-96"
+    <img className="object-fill h-30 w-96"
       src="/img/Plane.jpg"
       alt="Plane" />
   </div>
   <div className="carousel-item">
-    <img class="object-fill h-30 w-96"
+    <img className="object-fill h-30 w-96"
       src="/img/ETH.jpg"
       alt="ETH" />
   </div>
