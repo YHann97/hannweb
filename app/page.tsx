@@ -113,7 +113,7 @@ export default function Home() {
 
   <div className="stat place-items-center">
     <div className="stat-title">Saints MUN 2025</div>
-    <div className="stat-value">Honourary Mention</div>
+    <div className="stat-value">Verbal Commendation</div>
     <div className="stat-desc">US House of Representatives</div>
   </div>
 
