@@ -213,7 +213,7 @@ export default function Home() {
 
   <div className="stat">
     <div className="stat-title">A Level Prep (June 2025)</div>
-    <div className="stat-value">40%</div>
+    <div className="stat-value">70%</div>
     <div className="stat-desc">Source: myself</div>
   </div>
 </div>
