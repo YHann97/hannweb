@@ -14,10 +14,10 @@ export default function Home() {
   <div className="hero-content text-info-content text-center">
     <div className="max-w-md">
       <h1 className="mb-5 text-9xl font-serif">Hann Liew</h1>
-      <p className="mb-5 text-base font-serif">
-        Aviation enthusiast, programmer, always keen to learn more about the wooorld
+      <p className="mb-5 text-base font-sans font-light">
+        aviation enthusiast, programmer, always keen to learn more about the wooorld
       </p>
-      <button className="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg rounded-full font-serif"><a href="https://hannliew.substack.com" target="_blank">Learn More</a></button>
+      <button className="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg rounded-full font-sans"><a href="https://hannliew.substack.com" target="_blank">Learn More</a></button>
     </div>
   </div>
 </div>
@@ -40,11 +40,13 @@ export default function Home() {
         />
       </svg>
     </div>
-    <div className="timeline-start mb-10 md:text-end font-serif">
-      <time className="font-mono italic">2019-2023</time>
+    <div className="timeline-start mb-10 md:text-end font-sans">
+      <time className="font-serif italic">2019-2023</time>
       <div className="text-lg font-serif italic">Chung Ling Private High School (Penang)</div>
+      <div className="text-md font-sans font-extralight italic">
       5 Years of IGCSE education, taking triple sciences and languages. Langauges include Chinese, English and Malay. Actively partcipated in Creative Electronics Club, clinching numerous engineering and innovation awards. 
     </div>
+    </div>
     <hr />
   </li>
   <li>
@@ -63,10 +65,12 @@ export default function Home() {
         />
       </svg>
     </div>
-    <div className="timeline-end md:mb-10 font-serif">
-      <time className="font-mono italic">2024-2025</time>
+    <div className="timeline-end md:mb-10 font-sans">
+      <time className="font-serif italic">2024-2025</time>
       <div className="text-lg font-serif italic">Saint Andrew's Junior College (Singapore)</div>
+      <div className="text-md font-sans font-extralight italic">
       Receipient of MOE ASEAN Pre-U Scholarship, currently taking Singapore-GCE Advanced Levels with 4 H2 Subjects (PCME). Member of Saints Advocate, CCA focused on community service learning.
+      </div>
     </div>
     <hr />
   </li>
@@ -87,7 +91,7 @@ export default function Home() {
       </svg>
     </div>
     <div className="timeline-start mb-10 md:text-end font-serif">
-      <time className="font-mono italic">2026 onwards</time>
+      <time className="font-serif italic">2026 onwards</time>
       <div className="text-lg font-serif italic">To where the world leads me to...</div>
       
     </div>
