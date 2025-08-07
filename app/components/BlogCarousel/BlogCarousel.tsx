@@ -46,8 +46,8 @@ const BlogCarousel = () => {
       <div className="container mx-auto px-4">
         
         {/* Main Carousel Container */}
-        <div className="carousel w-full rounded-box shadow-lg">
-          {blogPosts.map((post, index) => (
+        <div className="carousel carousel-center w-full p-4 space-x-4 rounded-box shadow-lg">
+          {blogPosts.map((post) => (
             <div key={post.id} id={post.id} className="carousel-item relative w-full">
               
               {/* Card for the Blog Post */}
@@ -60,30 +60,21 @@ const BlogCarousel = () => {
                   <h3 className="card-title text-2xl font-serif font-normal italic">{post.title}</h3>
                   <p className="text-md font-serif font-extralight">{post.excerpt}</p>
                   <div className="card-actions justify-end mt-4">
-                    <a href={post.substackUrl} target="_blank" rel="noopener noreferrer" className="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg rounded-full font-sans btn-accent">
+                    <a href={post.substackUrl} target="_blank" rel="noopener noreferrer" className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-accent">
                       Read on Substack
                     </a>
                   </div>
                 </div>
               </div>
-
-              {/* Navigation Arrows */}
-              <div className="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
-                <a 
-                  href={`#${blogPosts[index === 0 ? blogPosts.length - 1 : index - 1].id}`} 
-                  className="btn btn-circle"
-                >
-                  ❮
-                </a>
-                <a 
-                  href={`#${blogPosts[index === blogPosts.length - 1 ? 0 : index + 1].id}`} 
-                  className="btn btn-circle"
-                >
-                  ❯
-                </a>
-              </div>
-
             </div>
+          ))}
+        </div>
+        <div className="flex justify-center w-full py-2 gap-2 mt-4">
+          {blogPosts.map((post, index) => (
+            <a key={`dot-${post.id}`} href={`#${post.id}`} className="btn btn-xs btn-circle">
+              {/* We can display the number or leave it blank for a simple dot */}
+              {index + 1}
+            </a>
           ))}
         </div>
       </div>

@@ -1,14 +1,18 @@
 import React from 'react'
 import NavBar from '../components/Navbar/NavBar'
 import Footer from '../components/Footer/Footer'
-import BlogCarousel from '../components/BlogCarousel/BlogCarousel'
+import Scholastic from '../components/BlogCarousel/Scholastic'
+import Expanding from '../components/BlogCarousel/Expanding'
+import ServantLeader from '../components/BlogCarousel/ServantLeader'
 
 
 const portfolio = () => {
   return (
     <main>
     <NavBar/>
-    <BlogCarousel/>
+    <Scholastic/>
+    <Expanding/>
+    <ServantLeader/>
     <Footer/>
     </main>
   )

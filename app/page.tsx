@@ -17,7 +17,7 @@ export default function Home() {
       <p className="mb-5 text-base font-sans font-light">
         aviation enthusiast, programmer, always keen to learn more about the wooorld
       </p>
-      <button className="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg rounded-full font-sans"><a href="https://hannliew.substack.com" target="_blank">Learn More</a></button>
+      <button className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans"><a href="https://hannliew.substack.com" target="_blank">Learn More</a></button>
     </div>
   </div>
 </div>
