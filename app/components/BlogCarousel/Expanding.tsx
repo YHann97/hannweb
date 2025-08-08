@@ -55,14 +55,6 @@ const BlogCarousel = () => {
             </div>
           ))}
         </div>
-        <div className="flex justify-center w-full py-2 gap-2 mt-4">
-          {blogPosts.map((post, index) => (
-            <a key={`dot-${post.id}`} href={`#${post.id}`} className="btn btn-xs btn-circle">
-              {/* We can display the number or leave it blank for a simple dot */}
-              {index + 1}
-            </a>
-          ))}
-        </div>
       </div>
     </section>
   );
