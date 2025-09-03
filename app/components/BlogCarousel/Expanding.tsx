@@ -6,14 +6,14 @@ import React from 'react';
 // Replace this with your actual data from Substack, maybe fetched via an API.
 const Expanding = [
   {
-    id: 'slide1',
+    id: 'expanding1',
     title: "Google DevFest",
     excerpt: 'With AI assistants are becoming increasingly common, they have become an important component of our everyday lives. From AI suggestions in our search results to its use in systems to speed up processes and improve efficiency.',
     imageUrl: 'https://substackcdn.com/image/fetch/$s_!0kbT!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb485ccca-1221-4552-ad9e-c4cd8d35625f_4080x3072.heic', // Placeholder image
     substackUrl: 'https://hannliew.substack.com/p/google-devfest', // Replace with your actual post URL
   },
   {
-    id: 'slide2',
+    id: 'exapnding2',
     title: 'NUS ISS Learning Festival 2024',
     excerpt: 'Overall, during NUS ISS Learning Festival I realised the importance in striking a careful balance between the advancement and improvement of technology, while ensuring effective legislative and governance is simultaneously introduced to ensure confidence and trust between stakeholders are protected.',
     imageUrl: 'https://substackcdn.com/image/fetch/$s_!q3Lg!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5f1eadaa-8456-44fa-b358-632be7a57d7b_4032x3024.heic', // Placeholder image
@@ -21,7 +21,7 @@ const Expanding = [
   },
 ];
 
-const BlogCarousel = () => {
+const expanding = () => {
   return (
     <section className="py-12 bg-base-100">
             <header className="bg-base-100">
@@ -73,4 +73,4 @@ const BlogCarousel = () => {
   );
 };
 
-export default BlogCarousel;
+export default expanding;
