@@ -59,7 +59,7 @@ const expanding = () => {
                     </a>
                     <a href={`#${nextSlideId}`} className="btn sm:btn-md md:btn-md lg:btn-lg btn-circle btn-outline">
                         {/* If it's the last slide, show a "return" arrow, otherwise show a "next" arrow */}
-                        {isLastSlide ? '↩' : '→'}
+                        {isLastSlide ? '←' : '→'}
                       </a>
                   </div>
                 </div>
