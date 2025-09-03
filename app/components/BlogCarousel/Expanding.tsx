@@ -33,7 +33,15 @@ const BlogCarousel = () => {
         
         {/* Main Carousel Container */}
         <div className="carousel carousel-center w-full p-4 space-x-4 rounded-box shadow-lg">
-          {blogPosts.map((post) => (
+          {blogPosts.map((post, index) => {
+            // Determine the ID of the next slide
+            const nextSlideIndex = (index + 1) % blogPosts.length;
+            const nextSlideId = blogPosts[nextSlideIndex].id;
+
+            // Check if it's the last slide
+            const isLastSlide = index === blogPosts.length - 1;
+
+            return (
             <div key={post.id} id={post.id} className="carousel-item relative w-full">
               
               {/* Card for the Blog Post */}
@@ -49,11 +57,16 @@ const BlogCarousel = () => {
                     <a href={post.substackUrl} target="_blank" rel="noopener noreferrer" className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-accent">
                       Read on Substack
                     </a>
+                    <a href={`#${nextSlideId}`} className="btn sm:btn-md md:btn-md lg:btn-lg btn-circle btn-outline">
+                        {/* If it's the last slide, show a "return" arrow, otherwise show a "next" arrow */}
+                        {isLastSlide ? '↩' : '→'}
+                      </a>
                   </div>
                 </div>
               </div>
             </div>
-          ))}
+          );
+          })}
         </div>
       </div>
     </section>
