@@ -4,7 +4,7 @@ import React from 'react';
 
 // Mock data for your blog posts.
 // Replace this with your actual data from Substack, maybe fetched via an API.
-const blogPosts = [
+const Expanding = [
   {
     id: 'slide1',
     title: "Google DevFest",
@@ -33,13 +33,13 @@ const BlogCarousel = () => {
         
         {/* Main Carousel Container */}
         <div className="carousel carousel-center w-full p-4 space-x-4 rounded-box shadow-lg">
-          {blogPosts.map((post, index) => {
+          {Expanding.map((post, index) => {
             // Determine the ID of the next slide
-            const nextSlideIndex = (index + 1) % blogPosts.length;
-            const nextSlideId = blogPosts[nextSlideIndex].id;
+            const nextSlideIndex = (index + 1) % Expanding.length;
+            const nextSlideId = Expanding[nextSlideIndex].id;
 
             // Check if it's the last slide
-            const isLastSlide = index === blogPosts.length - 1;
+            const isLastSlide = index === Expanding.length - 1;
 
             return (
             <div key={post.id} id={post.id} className="carousel-item relative w-full">
