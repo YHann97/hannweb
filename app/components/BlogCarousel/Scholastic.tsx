@@ -15,7 +15,7 @@ const blogPosts = [
   {
     id: 'scholar2',
     title: 'Singapore International STEM Innovation Challenge (SISTEMIC)',
-    excerpt: 'With “International” in its title, the participants of SISTEMIC come from all around. From United Kingdom, Australia to Japan, the event hosted a diverse group of students, allowing for significant exchanges of culture and traditions. In my group, there were participants from the local secondary schools, CHIJ St Nicholas to Commonwealth Sec, as well as our international friends from Cambodia and Taiwan.',
+    excerpt: 'With “International” in its title, the participants of SISTEMIC come from all around. From United Kingdom, Australia to Japan, the event hosted a diverse group of students, allowing for significant exchanges of culture and traditions.',
     imageUrl: 'https://substackcdn.com/image/fetch/$s_!kLHR!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F98e9355e-43be-43cb-820f-b731f1b8d325_3648x2736.heic', // Placeholder image
     substackUrl: 'https://hannliew.substack.com/p/singapore-international-stem-innovation', // Replace with your actual post URL
   },
