@@ -14,10 +14,10 @@ const blogPosts = [
   },
   {
     id: 'slide2',
-    title: "Saint Andrew's Got Talent",
-    excerpt: 'Coming to Singapore, it really challenged me to go beyond what I was familiar with. From staying in a new dorm, to meeting new people/community, to pushing myself to try new experiences that I would have been too shy in the past.',
-    imageUrl: 'https://substackcdn.com/image/fetch/$s_!B6IM!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1dd3e91e-e82c-44eb-9881-f71a2ae2ef89_2048x1236.jpeg', // Placeholder image
-    substackUrl: 'https://hannliew.substack.com/p/saint-andrews-got-talent', // Replace with your actual post URL
+    title: 'Singapore International STEM Innovation Challenge (SISTEMIC)',
+    excerpt: 'With “International” in its title, the participants of SISTEMIC come from all around. From United Kingdom, Australia to Japan, the event hosted a diverse group of students, allowing for significant exchanges of culture and traditions. In my group, there were participants from the local secondary schools, CHIJ St Nicholas to Commonwealth Sec, as well as our international friends from Cambodia and Taiwan.',
+    imageUrl: 'https://substackcdn.com/image/fetch/$s_!kLHR!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F98e9355e-43be-43cb-820f-b731f1b8d325_3648x2736.heic', // Placeholder image
+    substackUrl: 'https://hannliew.substack.com/p/singapore-international-stem-innovation', // Replace with your actual post URL
   },
   {
     id: 'slide3',
@@ -33,6 +33,13 @@ const blogPosts = [
     imageUrl: 'https://assets.simpleviewinc.com/simpleview/image/fetch/c_limit,h_1200,q_75,w_1200/http://manchester.newmindmedia.com/wsimgs/the-university-of-manchester-min_1219152588.jpg', // Placeholder image
     substackUrl: 'https://hannliew.substack.com/p/behavioural-economics', // Replace with your actual post URL
   },
+  {
+    id: 'slide5',
+    title: "Saint Andrew's Got Talent",
+    excerpt: 'Coming to Singapore, it really challenged me to go beyond what I was familiar with. From staying in a new dorm, to meeting new people/community, to pushing myself to try new experiences that I would have been too shy in the past.',
+    imageUrl: 'https://substackcdn.com/image/fetch/$s_!B6IM!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1dd3e91e-e82c-44eb-9881-f71a2ae2ef89_2048x1236.jpeg', // Placeholder image
+    substackUrl: 'https://hannliew.substack.com/p/saint-andrews-got-talent', // Replace with your actual post URL
+  },
 ];
 
 const BlogCarousel = () => {
@@ -47,14 +54,22 @@ const BlogCarousel = () => {
         
         {/* Main Carousel Container */}
         <div className="carousel carousel-center w-full p-4 space-x-4 rounded-box shadow-lg">
-          {blogPosts.map((post) => (
+            {blogPosts.map((post, index) => {
+            // Determine the ID of the next slide
+            const nextSlideIndex = (index + 1) % blogPosts.length;
+            const nextSlideId = blogPosts[nextSlideIndex].id;
+
+            // Check if it's the last slide
+            const isLastSlide = index === blogPosts.length - 1;
+
+            return (
             <div key={post.id} id={post.id} className="carousel-item relative w-full">
               
               {/* Card for the Blog Post */}
               <div className="card w-full lg:card-side bg-base-100">
                 <figure className="lg:w-1/2">
                     {/* Placeholder image. Replace `post.imageUrl` with your actual image paths. */}
-                    <img src={post.imageUrl} alt={`Illustration for ${post.title}`} className="w-full h-full object-cover" />
+                <img src={post.imageUrl} alt={`Illustration for ${post.title}`} className="w-full h-full object-cover" />
                 </figure>
                 <div className="card-body lg:w-1/2">
                   <h3 className="card-title text-2xl font-serif font-normal italic">{post.title}</h3>
@@ -63,11 +78,16 @@ const BlogCarousel = () => {
                     <a href={post.substackUrl} target="_blank" rel="noopener noreferrer" className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-accent">
                       Read on Substack
                     </a>
+                    <a href={`#${nextSlideId}`} className="btn sm:btn-md md:btn-md lg:btn-lg btn-circle btn-outline">
+                        {/* If it's the last slide, show a "return" arrow, otherwise show a "next" arrow */}
+                        {isLastSlide ? '↩' : '→'}
+                      </a>
                   </div>
                 </div>
               </div>
             </div>
-          ))}
+          );
+        })}
         </div>
       </div>
     </section>
