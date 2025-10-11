@@ -145,8 +145,8 @@ export default function Home() {
 
   <div className="stat place-items-center">
     <div className="stat-title">Science Cohort</div>
-    <div className="stat-value">2nd</div>
-    <div className="stat-desc">Promotional Examinations</div>
+    <div className="stat-value">3rd</div>
+    <div className="stat-desc">Preliminary Examinations</div>
   </div>
 
   <div className="stat place-items-center">
@@ -216,8 +216,8 @@ export default function Home() {
   </div>
 
   <div className="stat">
-    <div className="stat-title">A Level Prep (September 2025)</div>
-    <div className="stat-value">95%</div>
+    <div className="stat-title">A Level Prep (October 2025)</div>
+    <div className="stat-value">98%</div>
     <div className="stat-desc">Source: myself</div>
   </div>
 </div>
