@@ -37,8 +37,8 @@ const blogPosts = [
 
 const BlogCarousel = () => {
   return (
-    <section className="py-12 bg-base-100">
-      <header className="bg-base-100">
+    <section className="py-12 bg-base-200">
+      <header className="bg-base-200">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-serif tracking-tight text-gray-900">Highlights</h1>
         </div>
@@ -59,7 +59,7 @@ const BlogCarousel = () => {
               <div key={post.id} id={post.id} className="carousel-item relative w-full">
                 
                 {/* Card for the Blog Post */}
-                <div className="card w-full lg:card-side bg-base-100">
+                <div className="card w-full lg:card-side bg-base-200">
                   <figure className="lg:w-1/2">
                     <img src={post.imageUrl} alt={`Illustration for ${post.title}`} className="w-full h-full object-cover" />
                   </figure>
@@ -67,9 +67,11 @@ const BlogCarousel = () => {
                     <h3 className="card-title text-2xl font-serif font-normal italic">{post.title}</h3>
                     <p className="text-md font-serif font-extralight">{post.excerpt}</p>
                     <div className="card-actions justify-end items-center mt-4 space-x-2">
-                      <a href={post.substackUrl} target="_blank" rel="noopener noreferrer" className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-accent">
+                      <button className="btn sm:btn-md md:btn-md lg:btn-lg font-sans">
+                      <a href={post.substackUrl} target="_blank" rel="noopener noreferrer">
                         Read on Substack
                       </a>
+                      </button>
                       <a href={`#${nextSlideId}`} className="btn btn-circle btn-outline">
                         {/* If it's the last slide, show a "return" arrow, otherwise show a "next" arrow */}
                         {isLastSlide ? '↩' : '→'}

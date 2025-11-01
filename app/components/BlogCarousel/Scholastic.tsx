@@ -53,7 +53,7 @@ const BlogCarousel = () => {
       <div className="container mx-auto px-4">
         
         {/* Main Carousel Container */}
-        <div className="carousel carousel-center w-full p-4 space-x-4 rounded-box shadow-lg">
+        <div className="carousel carousel-center w-full p-4 space-x-4 rounded-box shadow-lg bg-base-100">
             {blogPosts.map((post, index) => {
             // Determine the ID of the next slide
             const nextSlideIndex = (index + 1) % blogPosts.length;
@@ -75,7 +75,7 @@ const BlogCarousel = () => {
                   <h3 className="card-title text-2xl font-serif font-normal italic">{post.title}</h3>
                   <p className="text-md font-serif font-extralight">{post.excerpt}</p>
                   <div className="card-actions justify-end mt-4">
-                    <a href={post.substackUrl} target="_blank" rel="noopener noreferrer" className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-accent">
+                    <a href={post.substackUrl} target="_blank" rel="noopener noreferrer" className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-primary">
                       Read on Substack
                     </a>
                     <a href={`#${nextSlideId}`} className="btn sm:btn-md md:btn-md lg:btn-lg btn-circle btn-outline">

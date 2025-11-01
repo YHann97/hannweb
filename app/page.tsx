@@ -10,28 +10,28 @@ export default function Home() {
   style={{
     backgroundImage: "url(/img/IntroPicV2.png)",
   }}>
-  <div className="hero-overlay bg-opacity-10"></div>
   <div className="hero-content text-info-content text-center">
     <div className="max-w-md">
-      <h1 className="mb-5 text-9xl font-serif">Hann Liew</h1>
-      <p className="mb-5 text-base font-sans font-light">
+      <h1 className="mb-5 text-9xl font-serif text-black">Hann Liew</h1>
+      <p className="mb-5 text-base font-sans font-light text-black">
         aviation enthusiast, programmer, always keen to learn more about the wooorld
       </p>
-      <button className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans"><a href="/portfolio">Learn More</a></button>
+      <button className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-outline text-black"><a href="/portfolio">Learn More</a></button>
     </div>
   </div>
 </div>
 
- <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
+ <div className="flex flex-wrap gap-3 px-6 py-6 flex-row">
 
 <ul className="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
   <li>
-    <div className="timeline-middle">
+    <hr className="bg-primary" />
+    <div className="timeline-middle ">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 20 20"
         fill="currentColor"
-        className="h-5 w-5"
+        className="text-primary h-5 w-5"
       >
         <path
           fillRule="evenodd"
@@ -47,16 +47,16 @@ export default function Home() {
       5 Years of IGCSE education, taking triple sciences and languages. Langauges include Chinese, English and Malay. Actively partcipated in Creative Electronics Club, clinching numerous engineering and innovation awards. 
     </div>
     </div>
-    <hr />
+    <hr className="bg-primary" />
   </li>
   <li>
-    <hr />
+    <hr className="bg-primary" />
     <div className="timeline-middle">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 20 20"
         fill="currentColor"
-        className="h-5 w-5"
+        className="text-primary h-5 w-5"
       >
         <path
           fillRule="evenodd"
@@ -72,10 +72,10 @@ export default function Home() {
       Receipient of MOE ASEAN Pre-U Scholarship, currently taking Singapore-GCE Advanced Levels with 4 H2 Subjects (PCME). Member of Saints Advocate, CCA focused on community service learning.
       </div>
     </div>
-    <hr />
+    <hr className="bg-primary" />
   </li>
   <li>
-    <hr />
+    <hr className="bg-primary" />
     <div className="timeline-middle">
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -95,7 +95,6 @@ export default function Home() {
       <div className="text-lg font-serif italic">To where the world leads me to...</div>
       
     </div>
-    <hr />
   </li>
 </ul>
 
@@ -108,7 +107,7 @@ export default function Home() {
 
 
 <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
-<div className="stats shadow flex-auto">
+<div className="stats shadow-sm flex-auto">
   <div className="stat place-items-center">
     <div className="stat-title">SA Got Talent</div>
     <div className="stat-value">1st Runner Up</div>
@@ -136,7 +135,7 @@ export default function Home() {
 </header>
 
 <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
-<div className="stats shadow flex-auto">
+<div className="stats shadow-sm flex-auto">
   <div className="stat place-items-center">
     <div className="stat-title">Subject Awards</div>
     <div className="stat-value">Jacob Ballas (Bronze)</div>
@@ -160,37 +159,37 @@ export default function Home() {
 <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
 <div className="carousel rounded-box">
   <div className="carousel-item">
-    <img className="object-fill h-30 w-96"
+    <img className="object-cover h-96 w-80"
       src="/img/Confucius.jpg"
       alt="Confucius" />
   </div>
   <div className="carousel-item">
-    <img className="object-fill h-30 w-96"
+    <img className="object-cover h-96 w-80"
       src="/img/Ship.jpg"
       alt="Ship" />
   </div>
   <div className="carousel-item">
-    <img className="object-fill h-30 w-96"
+    <img className="object-cover h-96 w-80"
       src="/img/VOBoys.jpg"
       alt="VO" />
   </div>
   <div className="carousel-item">
-    <img className="object-fill h-30 w-96"
+    <img className="object-cover h-96 w-80"
       src="/img/Russell.jpg"
       alt="Russell" />
   </div>
   <div className="carousel-item">
-    <img className="object-fill h-30 w-96"
+    <img className="object-cover h-96 w-80"
       src="/img/Farewell.jpg"
       alt="Farewell" />
   </div>
   <div className="carousel-item">
-    <img className="object-fill h-30 w-96"
+    <img className="object-cover h-96 w-80"
       src="/img/Plane.jpg"
       alt="Plane" />
   </div>
   <div className="carousel-item">
-    <img className="object-fill h-30 w-96"
+    <img className="object-cover h-96 w-80"
       src="/img/ETH.jpg"
       alt="ETH" />
   </div>
@@ -202,7 +201,7 @@ export default function Home() {
 
 <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
 
-<div className="stats stats-vertical lg:stats-horizontal shadow flex-auto order-2">
+<div className="stats stats-vertical lg:stats-horizontal shadow-sm flex-auto order-2">
   <div className="stat">
     <div className="stat-title">IGCSE Results</div>
     <div className="stat-value">6A* 2A</div>

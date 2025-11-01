@@ -72,7 +72,7 @@ export default async function Page() {
         {/* The DaisyUI 'stats' component handles the responsive layout.
             It's vertical on small screens ('stats-vertical') and
             horizontal on large screens and up ('lg:stats-horizontal'). */}
-        <div className="stats stats-vertical lg:stats-horizontal shadow w-full">
+        <div className="stats stats-vertical lg:stats-horizontal shadow-sm w-full">
           {/* Map OVER the services array to create a NEW 'stat' card for EACH bus */}
           {availableServices.map((bus) => (
             <div key={bus.no} className="stat">
