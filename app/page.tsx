@@ -1,5 +1,6 @@
 import NavBar from "./components/Navbar/NavBar";
 import Footer from "./components/Footer/Footer";
+import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -159,37 +160,58 @@ export default function Home() {
 <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
 <div className="carousel rounded-box">
   <div className="carousel-item">
-    <img className="object-cover h-96 w-80"
+    <Image
+      objectFit= "cover"
+      width={300}
+      height={300}
       src="/img/Confucius.jpg"
       alt="Confucius" />
   </div>
   <div className="carousel-item">
-    <img className="object-cover h-96 w-80"
+    <Image 
+      objectFit= "cover"
+      width={300}
+      height={300}
       src="/img/Ship.jpg"
       alt="Ship" />
   </div>
   <div className="carousel-item">
-    <img className="object-cover h-96 w-80"
+    <Image
+      objectFit= "cover"
+      width={300}
+      height={300}
       src="/img/VOBoys.jpg"
       alt="VO" />
   </div>
   <div className="carousel-item">
-    <img className="object-cover h-96 w-80"
+    <Image
+      objectFit= "cover"
+      width={300}
+      height={300}
       src="/img/Russell.jpg"
       alt="Russell" />
   </div>
   <div className="carousel-item">
-    <img className="object-cover h-96 w-80"
+    <Image
+      objectFit= "cover"
+      width={300}
+      height={300}
       src="/img/Farewell.jpg"
       alt="Farewell" />
   </div>
   <div className="carousel-item">
-    <img className="object-cover h-96 w-80"
+    <Image
+      objectFit= "cover"
+      width={300}
+      height={300}
       src="/img/Plane.jpg"
       alt="Plane" />
   </div>
   <div className="carousel-item">
-    <img className="object-cover h-96 w-80"
+    <Image
+      objectFit= "cover"
+      width={300}
+      height={300}
       src="/img/ETH.jpg"
       alt="ETH" />
   </div>

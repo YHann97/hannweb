@@ -1,6 +1,7 @@
 // components/BlogCarousel.jsx
 
 import React from 'react';
+import Image from 'next/image';
 
 // Mock data for your blog posts.
 // Replace this with your actual data from Substack, maybe fetched via an API.
@@ -9,7 +10,7 @@ const Servant = [
     id: 'servant1',
     title: 'Saints Advocate',
     excerpt: '“Community”, a phrase that well-describes my journey with Saints Advocate. From young adults to the elderly, my experience has developed and immersed myself right into Singapore’s multicultural and diverse society, understanding its struggles and aspirations.',
-    imageUrl: 'https://substackcdn.com/image/fetch/$s_!FfX9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F794ef519-3de2-495c-804d-c29ce3bbbe6d_1280x719.heic', // Placeholder image
+    imageUrl: '/img/VOGroup.jpg', // Placeholder image
     substackUrl: 'https://hannliew.substack.com/p/saints-advocate', // Replace with your actual post URL
   },
 ];
@@ -32,9 +33,9 @@ const BlogCarousel = () => {
               
               {/* Card for the Blog Post */}
               <div className="card w-full lg:card-side bg-base-100">
-                <figure className="lg:w-1/2">
+                <figure className="lg:w-1/2 relative h-96 lg:h-[375px] rounded-2xl">
                     {/* Placeholder image. Replace `post.imageUrl` with your actual image paths. */}
-                    <img src={post.imageUrl} alt={`Illustration for ${post.title}`} className="w-full h-full object-cover" />
+                    <Image src={post.imageUrl} alt={`Illustration for ${post.title}`} fill objectFit='cover' />
                 </figure>
                 <div className="card-body lg:w-1/2">
                   <h3 className="card-title text-2xl font-serif font-normal italic">{post.title}</h3>
