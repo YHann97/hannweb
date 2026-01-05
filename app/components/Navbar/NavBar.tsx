@@ -25,7 +25,6 @@ const NavBar = () => {
         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow-sm text-black">
         <li><a href="/">Home</a></li>
         <li><a href="/portfolio">Portfolio</a></li>
-        <li><a href="/dashboard">Dashboard</a></li>
       </ul>
     </div>
   </div>

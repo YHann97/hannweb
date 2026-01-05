@@ -1,6 +1,8 @@
 import NavBar from "./components/Navbar/NavBar";
 import Footer from "./components/Footer/Footer";
 import Image from 'next/image';
+import Milestones from "./components/Milestones/Milestones";
+import Works from "./components/Works/Works";
 
 export default function Home() {
   return (
@@ -15,7 +17,7 @@ export default function Home() {
     <div className="max-w-md">
       <h1 className="mb-5 text-9xl font-serif text-black">Hann Liew</h1>
       <p className="mb-5 text-base font-sans font-light text-black">
-        aviation enthusiast, programmer, always keen to learn more about the wooorld
+        Always Making and Learning | Student
       </p>
       <button className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-outline text-black"><a href="/portfolio">Learn More</a></button>
     </div>
@@ -93,153 +95,68 @@ export default function Home() {
     </div>
     <div className="timeline-start mb-10 md:text-end font-serif">
       <time className="font-serif italic">2026 onwards</time>
-      <div className="text-lg font-serif italic">To where the world leads me to...</div>
+      <div className="text-lg font-serif italic">To be discovered...</div>
       
     </div>
   </li>
 </ul>
-
-</div>
-<header className="bg-base-100">
-          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-serif tracking-tight text-gray-900">Non-Academic Awards</h1>
-          </div>
-    </header>
-
-
-<div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
-<div className="stats shadow-sm flex-auto">
-  <div className="stat place-items-center">
-    <div className="stat-title">SA Got Talent</div>
-    <div className="stat-value">1st Runner Up</div>
-    <div className="stat-desc">Perfect - Ed Sheeran</div>
-  </div>
-
-  <div className="stat place-items-center">
-    <div className="stat-title">Saints MUN 2025</div>
-    <div className="stat-value">Verbal Commendation</div>
-    <div className="stat-desc">US House of Representatives</div>
-  </div>
-
-  <div className="stat place-items-center">
-    <div className="stat-title">NUS SRP</div>
-    <div className="stat-value">Enrichment</div>
-    <div className="stat-desc">June 2024 - May 2025</div>
-  </div>
-</div>
 </div>
 
 <header className="bg-base-100">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-serif tracking-tight text-gray-900">Academic Awards</h1>
+            <h1 className="text-3xl font-serif tracking-tight text-gray-900">Notable Achievements</h1>
           </div>
 </header>
+<Milestones/>
 
-<div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
-<div className="stats shadow-sm flex-auto">
-  <div className="stat place-items-center">
-    <div className="stat-title">Subject Awards</div>
-    <div className="stat-value">Jacob Ballas (Bronze)</div>
-    <div className="stat-desc">A-Level Project Work</div>
-  </div>
-
-  <div className="stat place-items-center">
-    <div className="stat-title">Science Cohort</div>
-    <div className="stat-value">3rd</div>
-    <div className="stat-desc">Preliminary Examinations</div>
-  </div>
-
-  <div className="stat place-items-center">
-    <div className="stat-title">Character Awards</div>
-    <div className="stat-value">Exemplary Character</div>
-    <div className="stat-desc">Saint Andrew's Junior College</div>
-  </div>
-</div>
-</div>
+<header className="bg-base-100">
+          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+            <h1 className="text-3xl font-serif tracking-tight text-gray-900">Works</h1>
+          </div>
+</header>
+<Works/>
 
 <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
 <div className="carousel rounded-box">
   <div className="carousel-item">
     <Image
       objectFit= "cover"
-      width={300}
-      height={300}
-      src="/img/Confucius.jpg"
-      alt="Confucius" />
+      width={265}
+      height={265}
+      src="/img/CollegeDay.JPG"
+      alt="College Day" />
   </div>
   <div className="carousel-item">
     <Image 
       objectFit= "cover"
-      width={300}
-      height={300}
-      src="/img/Ship.jpg"
-      alt="Ship" />
+      width={324}
+      height={350}
+      src="/img/Prelim.jpg"
+      alt="Prelim" />
+  </div>
+  <div className="carousel-item">
+    <Image
+      objectFit= "cover"
+      width={302}
+      height={303}
+      src="/img/SRP.JPG"
+      alt="SRP" />
   </div>
   <div className="carousel-item">
     <Image
       objectFit= "cover"
       width={300}
       height={300}
+      src="/img/Assembly.JPG"
+      alt="Assembly" />
+  </div>
+  <div className="carousel-item">
+    <Image
+      objectFit= "cover"
+      width={299}
+      height={299}
       src="/img/VOBoys.jpg"
       alt="VO" />
-  </div>
-  <div className="carousel-item">
-    <Image
-      objectFit= "cover"
-      width={300}
-      height={300}
-      src="/img/Russell.jpg"
-      alt="Russell" />
-  </div>
-  <div className="carousel-item">
-    <Image
-      objectFit= "cover"
-      width={300}
-      height={300}
-      src="/img/Farewell.jpg"
-      alt="Farewell" />
-  </div>
-  <div className="carousel-item">
-    <Image
-      objectFit= "cover"
-      width={300}
-      height={300}
-      src="/img/Plane.jpg"
-      alt="Plane" />
-  </div>
-  <div className="carousel-item">
-    <Image
-      objectFit= "cover"
-      width={300}
-      height={300}
-      src="/img/ETH.jpg"
-      alt="ETH" />
-  </div>
-</div>
-
-
-</div>
-
-
-<div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
-
-<div className="stats stats-vertical lg:stats-horizontal shadow-sm flex-auto order-2">
-  <div className="stat">
-    <div className="stat-title">IGCSE Results</div>
-    <div className="stat-value">6A* 2A</div>
-    <div className="stat-desc">May/June 2023 Series</div>
-  </div>
-
-  <div className="stat">
-    <div className="stat-title">Current Results</div>
-    <div className="stat-value">68 RP</div>
-    <div className="stat-desc">UAS 2025</div>
-  </div>
-
-  <div className="stat">
-    <div className="stat-title">A Level Progress</div>
-    <div className="stat-value">Complete</div>
-    <div className="stat-desc">Oct/Nov 2025</div>
   </div>
 </div>
 </div>

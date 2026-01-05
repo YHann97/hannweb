@@ -12,7 +12,7 @@ const Footer = () => {
     <p>
       Yie Hann Liew
       <br />
-      © 2025 All Rights Reserved
+      © 2026 All Rights Reserved
     </p>
   </aside>
   <nav>
