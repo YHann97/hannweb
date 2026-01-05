@@ -11,7 +11,7 @@ const Milestones = () => {
 <div className="collapse collapse-plus bg-base-100 border border-base-content mx-auto px-4">
   <input type="radio" name="my-accordion-3" />
   <div className="collapse-title font-semibold">Jacob Ballas Bronze (Project Work)</div>
-  <div className="collapse-content text-sm">Secured 'Top Achiever' in cohort for Project Work in AY2024 Singapore-GCE A Levels.</div>
+  <div className="collapse-content text-sm">Secured 'Top Achiever' in cohort for Project Work in AY2024 Singapore-Cambridge GCE A Levels.</div>
 </div>
 <div className="collapse collapse-plus bg-base-100 border border-base-content mx-auto px-4">
   <input type="radio" name="my-accordion-3" />
