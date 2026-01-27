@@ -10,24 +10,19 @@ const dashboard = () => {
     <main>
     <NavBar/>
     <div className="flex flex-wrap flex-col">
-    <header className="bg-base-100">
-          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-bold tracking-tight text-gray-900">Dashboard</h1>
-          </div>
-    </header>
-    <div className="bg-base-100 px-6 py-6">
-          <div className="flex flex-wrap-reverse flex-row gap-x-56 gap-y-3">
+    <div className="bg-base-100 px-6">
+          <div className="flex flex-wrap-reverse flex-row gap-x-20 gap-y-3">
           <div className="flex-auto order-1">{<BusSchedule/>}</div>
           <div className="flex-auto order-2">{<BusTime/>}</div></div>
     </div>
     <header className="bg-base-100">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-bold tracking-tight text-gray-900">Useful Links</h1>
+            <h1 className="text-3xl font-serif tracking-tight text-gray-900">Useful Links</h1>
           </div>
     </header>
     <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
-     <div className="card bg-base-200 text-primary-content flex-auto">
-     <div className="card-body">
+     <div className="card border border-base-content text-base-content flex-auto">
+     <div className="card-body card-outline">
      <h2 className="card-title">Budget</h2>
      <p>Monthly and Yearly Expenses Records</p>
      <div className="card-actions justify-end">
@@ -35,7 +30,7 @@ const dashboard = () => {
     </div>
     </div>
     </div>
-    <div className="card bg-base-200 text-primary-content flex-auto">
+    <div className="card border border-base-content text-base-content flex-auto">
      <div className="card-body flex-auto">
      <h2 className="card-title">Google Drive</h2>
      <p>Documents and Presentations</p>
@@ -44,7 +39,7 @@ const dashboard = () => {
   </div>
 </div>
 </div>
-<div className="card bg-base-200 text-primary-content flex-auto">
+<div className="card border border-base-content text-base-content flex-auto">
      <div className="card-body flex-auto">
      <h2 className="card-title">Whatsapp</h2>
      <p>Chat and Social Networking</p>

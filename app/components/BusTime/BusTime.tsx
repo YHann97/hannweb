@@ -55,7 +55,7 @@ export default async function Page() {
     if (availableServices.length === 0) {
       return (
         <div className="text-center p-4">
-          <h2 className="text-xl font-bold">Home</h2>
+          <h2 className="text-xl font-serif">Home</h2>
           <p className="mt-2">No bus services found at this time.</p>
           <p className="text-sm text-gray-500 mt-1">Last updated: {refreshedTime}</p>
         </div>
@@ -72,7 +72,7 @@ export default async function Page() {
         {/* The DaisyUI 'stats' component handles the responsive layout.
             It's vertical on small screens ('stats-vertical') and
             horizontal on large screens and up ('lg:stats-horizontal'). */}
-        <div className="stats stats-vertical lg:stats-horizontal shadow-sm w-full">
+        <div className="stats stats-vertical lg:stats-horizontal border w-full">
           {/* Map OVER the services array to create a NEW 'stat' card for EACH bus */}
           {availableServices.map((bus) => (
             <div key={bus.no} className="stat">

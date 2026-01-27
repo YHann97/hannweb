@@ -136,7 +136,7 @@ export default function BusSchedule() {
   return (
     // Center the card on the page with a pleasant background
     <div className="min-h-screen flex items-center justify-center p-4">
-      <div className="card w-full max-w-2xl bg-base-100 shadow-xl">
+      <div className="card card-border border-base-content border w-full max-w-2xl bg-base-100 ">
         <div className="card-body">
           <h2 className="card-title text-2xl">Bus Arrival Schedule</h2>
           <p className="text-base-content/70 mb-4">
