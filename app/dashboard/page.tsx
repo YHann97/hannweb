@@ -1,8 +1,7 @@
 import React from 'react'
 import NavBar from '../components/Navbar/NavBar'
 import Footer from '../components/Footer/Footer'
-import BusTime from '../components/BusTime/BusTime'
-import BusSchedule from '../components/BusSchedule/BusSchedule'
+import NGBusSchedule from '../components/BusSchedule/NGBusSchedule'
 import Link from 'next/link'
 
 const dashboard = () => {
@@ -12,8 +11,7 @@ const dashboard = () => {
     <div className="flex flex-wrap flex-col">
     <div className="bg-base-100 px-6">
           <div className="flex flex-wrap-reverse flex-row gap-x-20 gap-y-3">
-          <div className="flex-auto order-1">{<BusSchedule/>}</div>
-          <div className="flex-auto order-2">{<BusTime/>}</div></div>
+          <div className="flex-auto order-1">{<NGBusSchedule/>}</div></div>
     </div>
     <header className="bg-base-100">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
