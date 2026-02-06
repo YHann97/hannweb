@@ -8,6 +8,11 @@ const dashboard = () => {
   return (
     <main>
     <NavBar/>
+    <header className="bg-base-100">
+          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+            <h1 className="text-3xl font-serif tracking-tight text-gray-900">Dashboard</h1>
+          </div>
+    </header>
     <div className="flex flex-wrap flex-col">
     <div className="bg-base-100 px-6">
           <div className="flex flex-wrap-reverse flex-row gap-x-20 gap-y-3">

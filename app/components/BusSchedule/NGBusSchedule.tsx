@@ -252,7 +252,7 @@ export default function BusSchedule() {
           
           {/* Header */}
           <div className="mb-6 pl-2">
-            <h2 className="text-3xl font-serif text-black tracking-tight">Bus Arrival</h2>
+            <h2 className="text-3xl font-serif text-black tracking-tight">Arrivals</h2>
             <p className="font-sans text-sm text-gray-500 mt-1">
               {selectedStop ? (
                 <span>
