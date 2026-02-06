@@ -14,7 +14,7 @@ const dashboard = () => {
           </div>
     </header>
     <div className="flex flex-wrap flex-col">
-    <div className="bg-base-100 px-6">
+    <div className="bg-base-100 px-2">
           <div className="flex flex-wrap-reverse flex-row gap-x-20 gap-y-3">
           <div className="flex-auto order-1">{<NGBusSchedule/>}</div></div>
     </div>

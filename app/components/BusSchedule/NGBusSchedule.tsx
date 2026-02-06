@@ -394,9 +394,9 @@ export default function BusSchedule() {
                       {expandedBusNo === bus.no && (
                         <div className="bg-gray-50 px-4 py-3 border-t border-gray-100 flex gap-4 text-xs sm:text-sm animate-in fade-in slide-in-from-top-1">
                            <div className="flex items-center gap-2">
-                              <span className="text-gray-500 font-semibold">Next Load:</span>
+                              <span className="text-gray-500 font-semibold">Crowd:</span>
                               <span className={`badge badge-sm border-none text-white ${bus.next.load === 'SEA' ? 'bg-green-600' : bus.next.load === 'SDA' ? 'bg-yellow-500' : 'bg-red-600'}`}>
-                                 {bus.next.load === 'SEA' ? 'Seats Available' : bus.next.load === 'SDA' ? 'Standing Only' : 'Crowded'}
+                                 {bus.next.load === 'SEA' ? 'Available' : bus.next.load === 'SDA' ? 'Standing' : 'Crowded'}
                               </span>
                            </div>
                            <div className="flex items-center gap-2">
