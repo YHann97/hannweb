@@ -115,7 +115,7 @@ export default function ForexBoard() {
           <div className={`px-2 py-0.5 rounded-md text-[10px] font-bold tracking-widest uppercase shadow-sm ${meta.bg} ${meta.text}`}>
             {code}
           </div>
-          <span className="text-[11px] font-sans font-semibold text-stone-700 uppercase tracking-widest truncate">
+          <span className="text-[11px] font-sans font-semibold text-black uppercase tracking-widest truncate">
             {meta.name}
           </span>
           
@@ -152,8 +152,8 @@ export default function ForexBoard() {
             </h2>
             <div className="flex items-center gap-2 mt-2">
               <div className={`w-1.5 h-1.5 rounded-full ${loading ? 'bg-amber-400' : 'bg-green-500'} animate-pulse`} />
-              <p className="text-[9px] text-stone-400 uppercase tracking-[0.2em]">
-                {loading ? 'Fetching...' : `Live • ${lastUpdated}`}
+              <p className="text-sm text-gray-500">
+                {loading ? 'Fetching...' : `${lastUpdated}`}
               </p>
             </div>
           </div>
