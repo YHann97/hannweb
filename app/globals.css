@@ -1,3 +1,4 @@
+@import 'tailwindcss';
 @plugin "daisyui";
 
 
@@ -35,6 +36,3 @@
   --depth: 1;
   --noise: 1;
 }
-
-
-@import 'tailwindcss';

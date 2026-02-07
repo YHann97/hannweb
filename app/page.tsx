@@ -3,27 +3,13 @@ import Footer from "./components/Footer/Footer";
 import Image from 'next/image';
 import Milestones from "./components/Milestones/Milestones";
 import Works from "./components/Works/Works";
+import Hero from "./components/Hero/Hero";
 
 export default function Home() {
   return (
     <main>
     <NavBar/>
-    <div
-  className="hero min-h-screen"
-  style={{
-    backgroundImage: "url(/img/IntroPicV2.png)",
-  }}>
-  <div className="hero-content text-info-content text-center">
-    <div className="max-w-md">
-      <h1 className="mb-5 text-9xl font-serif text-black">Hann Liew</h1>
-      <p className="mb-5 text-base font-sans font-light text-black">
-        Always Making and Learning | Student
-      </p>
-      <button className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-outline text-black"><a href="/portfolio">Learn More</a></button>
-    </div>
-  </div>
-</div>
-
+    <Hero/>
  <div className="flex flex-wrap gap-3 px-6 py-6 flex-row">
 
 <ul className="timeline timeline-snap-icon max-md:timeline-compact timeline-vertical">
