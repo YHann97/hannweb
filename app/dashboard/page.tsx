@@ -26,7 +26,7 @@ const dashboard = () => {
           </div>
     </header>
     <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
-     <div className="card border border-base-content text-base-content flex-auto">
+     <div className="card border border-base-content text-base-content shadow-xl flex-auto">
      <div className="card-body card-outline">
      <h2 className="card-title">Budget</h2>
      <p>Monthly and Yearly Expenses Records</p>
@@ -35,7 +35,7 @@ const dashboard = () => {
     </div>
     </div>
     </div>
-    <div className="card border border-base-content text-base-content flex-auto">
+    <div className="card border border-base-content text-base-content shadow-xl flex-auto">
      <div className="card-body flex-auto">
      <h2 className="card-title">Google Drive</h2>
      <p>Documents and Presentations</p>
@@ -44,7 +44,7 @@ const dashboard = () => {
   </div>
 </div>
 </div>
-<div className="card border border-base-content text-base-content flex-auto">
+<div className="card border border-base-content text-base-content shadow-xl flex-auto">
      <div className="card-body flex-auto">
      <h2 className="card-title">Whatsapp</h2>
      <p>Chat and Social Networking</p>
