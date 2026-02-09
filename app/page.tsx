@@ -58,7 +58,7 @@ export default function Home() {
       <time className="font-serif italic">2024-2025</time>
       <div className="text-lg font-serif italic">Saint Andrew's Junior College (Singapore)</div>
       <div className="text-md font-sans font-extralight italic">
-      Receipient of MOE ASEAN Pre-U Scholarship, currently taking Singapore-GCE Advanced Levels with 4 H2 Subjects (PCME). Member of Saints Advocate, CCA focused on community service learning.
+      Receipient of MOE ASEAN Pre-U Scholarship, currently taking Singapore-Cambridge GCE Advanced Levels with 4 H2 Subjects (PCME). Member of Saints Advocate, CCA focused on community service learning.
       </div>
     </div>
     <hr className="bg-primary" />
