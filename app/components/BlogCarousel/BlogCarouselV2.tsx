@@ -10,6 +10,7 @@ interface BlogPost {
   excerpt: string;
   imageUrl: string;
   substackUrl: string;
+  tags: string[];
 }
 
 interface BlogCarouselProps {
@@ -31,7 +32,7 @@ const BlogCarousel: React.FC<BlogCarouselProps> = ({ title, posts }) => {
   }, []);
 
   return (
-    <section className="py-12 bg-base-100">
+    <section className="py-4 bg-base-100">
       <header className="bg-base-100">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-serif tracking-tight text-gray-900">{title}</h1>
@@ -63,13 +64,20 @@ const BlogCarousel: React.FC<BlogCarouselProps> = ({ title, posts }) => {
                     <h3 className="card-title text-2xl font-serif font-normal italic">
                       {post.title}
                     </h3>
+                    <div className="flex flex-wrap gap-2 mb-3">
+                        {post.tags.map((tag) => (
+                          <span key={tag} className="badge badge-md sm:badge-sm badge-primary font-sans text-black tracking-wide">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     <p className="text-md font-serif font-extralight">{post.excerpt}</p>
                     <div className="card-actions justify-end mt-4">
                       <a 
                         href={post.substackUrl} 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans btn-primary"
+                        className="btn sm:btn-md md:btn-md lg:btn-lg rounded-full font-sans font-medium btn-primary text-black"
                       >
                         Read on Substack
                       </a>
