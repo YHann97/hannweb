@@ -89,8 +89,11 @@ export default function Home() {
               </svg>
             </div>
             <div className="timeline-start mb-10 md:text-end font-serif">
-              <time className="font-serif italic">2026 onwards</time>
-              <div className="text-lg font-serif italic">To be discovered...</div>
+              <time className="font-serif italic">2026-2030</time>
+              <div className="text-lg font-serif italic">NUS Business Analytics</div>
+              <div className="text-md font-sans font-extralight italic">
+                Y1S1 Business Analytics student, interested in areas of Analytics and 'Making Things'
+              </div>
             </div>
           </li>
         </ul>
