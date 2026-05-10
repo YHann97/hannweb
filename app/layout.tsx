@@ -14,8 +14,23 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Hann's Website",
-  description: "A smol sideproject",
+  metadataBase: new URL('https://hannliew.vercel.app'),
+
+  title: {
+    default : "Hann's Website",
+    template : "%s | Hann's Website",
+  },
+
+  description: "Always Making and Learning | Student",
+
+  openGraph: {
+    title: "Hann's Website",
+    description: 'Always Making and Learning | Student',
+    url: 'https://hannliew.vercel.app',
+    siteName: "Portfolio",
+    locale: 'en_SG',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
