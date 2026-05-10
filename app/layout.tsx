@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Hann's Website",
     description: 'Always Making and Learning | Student',
     url: 'https://hannliew.vercel.app',
-    siteName: "Portfolio",
+    siteName: "Hann Liew",
     locale: 'en_SG',
     type: 'website',
   },
