@@ -38,10 +38,10 @@ export default function Home() {
                 />
               </svg>
             </div>
-            <div className="timeline-start mb-10 md:text-end font-sans">
-              <time className="font-serif italic">2019-2023</time>
-              <div className="text-lg font-serif italic">Chung Ling Private High School (Penang)</div>
-              <div className="text-md font-sans font-extralight italic">
+            <div className="timeline-start mb-10 md:text-end font-sans px-2">
+              <time className="font-serif">2019-2023</time>
+              <div className="text-lg font-serif">Chung Ling Private High School (Penang)</div>
+              <div className="text-md font-sans font-extralight">
                 5 Years of IGCSE education, taking triple sciences and languages. Languages include Chinese, English and Malay. Actively participated in Creative Electronics Club, clinching numerous engineering and innovation awards. 
               </div>
             </div>
@@ -63,10 +63,10 @@ export default function Home() {
                 />
               </svg>
             </div>
-            <div className="timeline-end md:mb-10 font-sans">
-              <time className="font-serif italic">2024-2025</time>
-              <div className="text-lg font-serif italic">Saint Andrew's Junior College (Singapore)</div>
-              <div className="text-md font-sans font-extralight italic">
+            <div className="timeline-end md:mb-10 font-sans px-2">
+              <time className="font-serif">2024-2025</time>
+              <div className="text-lg font-serif">Saint Andrew's Junior College (Singapore)</div>
+              <div className="text-md font-sans font-extralight">
                 Recipient of MOE ASEAN Pre-U Scholarship, currently taking Singapore-Cambridge GCE Advanced Levels with 4 H2 Subjects (PCME). Member of Saints Advocate, CCA focused on community service learning.
               </div>
             </div>
@@ -88,11 +88,11 @@ export default function Home() {
                 />
               </svg>
             </div>
-            <div className="timeline-start mb-10 md:text-end font-serif">
-              <time className="font-serif italic">2026-2030</time>
-              <div className="text-lg font-serif italic">NUS Business Analytics</div>
-              <div className="text-md font-sans font-extralight italic">
-                Y1S1 Business Analytics student, interested in areas of Analytics and 'Making Things'
+            <div className="timeline-start mb-10 md:text-end font-serif px-2">
+              <time className="font-serif">2026-2030</time>
+              <div className="text-lg font-serif">NUS Business Analytics</div>
+              <div className="text-md font-sans font-extralight">
+                Y1S1 NUS Business Analytics student, interested in areas of<br/>Analytics and 'Making Things'
               </div>
             </div>
           </li>
@@ -101,14 +101,14 @@ export default function Home() {
 
       <header className="bg-base-100">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-serif tracking-tight text-gray-900">Notable Achievements</h1>
+          <h1 className="text-3xl font-serif tracking-tight text-gray-900 border rounded-full px-4 py-4">Milestones</h1>
         </div>
       </header>
       <Milestones/>
 
       <header className="bg-base-100">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-serif tracking-tight text-gray-900">Works</h1>
+          <h1 className="text-3xl font-serif tracking-tight text-gray-900 border rounded-full px-4 py-4">Projects</h1>
         </div>
       </header>
       <Works/>
