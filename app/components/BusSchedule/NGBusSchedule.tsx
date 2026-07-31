@@ -145,7 +145,7 @@ export default function BusSchedule() {
         setIsDbReady(true);
         
         // Default stop 
-        const defaultStop = stopsArray.find(s => s.id === '61101'); 
+        const defaultStop = stopsArray.find(s => s.id === '17099'); 
         if (defaultStop) setSelectedStop(defaultStop);
         
       } catch (err) {
