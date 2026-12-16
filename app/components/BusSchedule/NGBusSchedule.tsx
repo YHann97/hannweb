@@ -32,12 +32,18 @@ interface BusStopData {
   [id: string]: [number, number, string]; // [Lat, Lng, Name]
 }
 
-interface BusStop {
+export interface BusStop {
   id: string;
   name: string;
   lat: number;
   lng: number;
   distance?: number;
+}
+
+export interface BusScheduleProps {
+  selectedStop?: BusStop | null;
+  onSelectStop?: (stop: BusStop) => void;
+  isActive?: boolean;
 }
 
 // --- HELPER FUNCTIONS ---
@@ -106,7 +112,11 @@ const LoadingSpinner = () => (
 
 // --- MAIN COMPONENT ---
 
-export default function BusSchedule() {
+export default function BusSchedule({
+  selectedStop: controlledStop,
+  onSelectStop,
+  isActive = true,
+}: BusScheduleProps = {}) {
   // Database State
   const [allStops, setAllStops] = useState<BusStop[]>([]);
   const [isDbReady, setIsDbReady] = useState(false);
@@ -117,7 +127,16 @@ export default function BusSchedule() {
   const [isLocating, setIsLocating] = useState(false);
 
   // Bus Data State
-  const [selectedStop, setSelectedStop] = useState<BusStop | null>(null);
+  const [internalStop, setInternalStop] = useState<BusStop | null>(null);
+  const selectedStop = controlledStop !== undefined ? controlledStop : internalStop;
+  const updateSelectedStop = (stop: BusStop) => {
+    if (onSelectStop) {
+      onSelectStop(stop);
+    } else {
+      setInternalStop(stop);
+    }
+  };
+
   const [arrivalData, setArrivalData] = useState<BusService[] | null>(null);
   const [isLoadingArrivals, setIsLoadingArrivals] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -144,9 +163,11 @@ export default function BusSchedule() {
         setAllStops(stopsArray);
         setIsDbReady(true);
         
-        // Default stop 
-        const defaultStop = stopsArray.find(s => s.id === '17099'); 
-        if (defaultStop) setSelectedStop(defaultStop);
+        // Default stop (only if none already selected)
+        if (!controlledStop) {
+          const defaultStop = stopsArray.find(s => s.id === '17099');
+          if (defaultStop) updateSelectedStop(defaultStop);
+        }
         
       } catch (err) {
         console.error(err);
@@ -207,9 +228,11 @@ export default function BusSchedule() {
     );
   };
 
-  // 4. Fetch Arrivals
+  // 4. Fetch Arrivals (only poll while Transport section is active)
   useEffect(() => {
-    if (!selectedStop) return;
+    if (!selectedStop || !isActive) return;
+
+    let cancelled = false;
 
     const fetchArrivals = async () => {
       setIsLoadingArrivals(true);
@@ -225,36 +248,46 @@ export default function BusSchedule() {
           .filter(service => service.next)
           .sort((a, b) => a.next.duration_ms - b.next.duration_ms);
         
-        setArrivalData(sortedServices);
+        if (!cancelled) {
+          setArrivalData(sortedServices);
+        }
       } catch (err) {
         console.error(err);
-        setArrivalData(null);
+        if (!cancelled) {
+          setArrivalData(null);
+          setError("Could not load bus arrivals. Please try again shortly.");
+        }
       } finally {
-        setIsLoadingArrivals(false);
+        if (!cancelled) {
+          setIsLoadingArrivals(false);
+        }
       }
     };
 
     fetchArrivals();
     const intervalId = setInterval(fetchArrivals, 60000); // Auto-update every 1 min
-    return () => clearInterval(intervalId);
-  }, [selectedStop]);
+    return () => {
+      cancelled = true;
+      clearInterval(intervalId);
+    };
+  }, [selectedStop, isActive]);
 
   const toggleRow = (busNo: string) => {
     setExpandedBusNo(prev => prev === busNo ? null : busNo);
   };
 
   return (
-    <div className="flex items-center justify-center p-4 min-h-[500px] w-full bg-transparent">
-      <div className="card w-full max-w-3xl bg-white shadow-xl text-black border border-black">
-        <div className="card-body p-4 sm:p-6">
+    <div className="w-full bg-transparent">
+      <div className="card w-full bg-white shadow-xs text-black border border-stone-200 rounded-2xl">
+        <div className="card-body p-5 sm:p-6">
           
           {/* Header */}
-          <div className="mb-6 pl-2">
-            <h2 className="text-3xl font-serif text-black tracking-tight">Arrivals</h2>
-            <p className="font-sans text-sm text-gray-500 mt-1">
+          <div className="mb-5">
+            <h2 className="text-xl font-sans font-semibold text-stone-900 tracking-tight">Arrivals</h2>
+            <p className="font-sans text-xs text-stone-500 mt-1">
               {selectedStop ? (
                 <span>
-                  <span className="font-bold text-black">{selectedStop.id}</span> • {selectedStop.name}
+                  <span className="font-semibold text-stone-900">{selectedStop.id}</span> • {selectedStop.name}
                 </span>
               ) : 'Select a bus stop'}
             </p>
@@ -293,7 +326,7 @@ export default function BusSchedule() {
                   <li key={stop.id}>
                     <button 
                       onClick={() => {
-                        setSelectedStop(stop);
+                        updateSelectedStop(stop);
                         setFilteredStops([]); 
                         setSearchQuery('');
                       }}
@@ -354,10 +387,15 @@ export default function BusSchedule() {
                           <div className="flex flex-col relative pl-3 border-l-4 border-[#40a825]">
                              <span className="text-[10px] font-bold text-gray-400 uppercase leading-none mb-1">Next</span>
                              <div className="flex items-center gap-2">
-                               <span className="text-2xl font-bold text-black leading-none">
-                                 {formatArrivalTime(bus.next.duration_ms).replace(' min', '')}
-                                 <span className="text-sm font-normal text-gray-500 ml-0.5">min</span>
-                               </span>
+                               {(() => {
+                                 const label = formatArrivalTime(bus.next.duration_ms);
+                                 return (
+                                   <span className="text-2xl font-bold text-black leading-none">
+                                     {label === 'Arr' ? 'Arr' : label.replace(' min', '')}
+                                     {label !== 'Arr' && <span className="text-sm font-normal text-gray-500 ml-0.5">min</span>}
+                                   </span>
+                                 );
+                               })()}
                                {bus.next.type === 'DD' && <DoubleDeckerIcon />}
                                {bus.next.feature === 'WAB' && <WheelchairIcon />}
                              </div>
@@ -367,10 +405,15 @@ export default function BusSchedule() {
                           {bus.next2 && (
                             <div className="flex flex-col pl-3 border-l-4 border-[#40a825] opacity-80">
                                <div className="h-2"></div> {/* Spacer for alignment */}
-                               <span className="text-xl font-bold text-black leading-none">
-                                 {formatArrivalTime(bus.next2.duration_ms).replace(' min', '')}
-                                 <span className="text-sm font-normal text-gray-500 ml-0.5">min</span>
-                               </span>
+                               {(() => {
+                                 const label = formatArrivalTime(bus.next2.duration_ms);
+                                 return (
+                                   <span className="text-xl font-bold text-black leading-none">
+                                     {label === 'Arr' ? 'Arr' : label.replace(' min', '')}
+                                     {label !== 'Arr' && <span className="text-sm font-normal text-gray-500 ml-0.5">min</span>}
+                                   </span>
+                                 );
+                               })()}
                             </div>
                           )}
 
@@ -378,10 +421,15 @@ export default function BusSchedule() {
                           {bus.next3 && (
                             <div className="hidden sm:flex flex-col pl-3 border-l-4 border-[#40a825] opacity-60">
                                <div className="h-2"></div>
-                               <span className="text-xl font-bold text-black leading-none">
-                                 {formatArrivalTime(bus.next3.duration_ms).replace(' min', '')}
-                                 <span className="text-sm font-normal text-gray-500 ml-0.5">min</span>
-                               </span>
+                               {(() => {
+                                 const label = formatArrivalTime(bus.next3.duration_ms);
+                                 return (
+                                   <span className="text-xl font-bold text-black leading-none">
+                                     {label === 'Arr' ? 'Arr' : label.replace(' min', '')}
+                                     {label !== 'Arr' && <span className="text-sm font-normal text-gray-500 ml-0.5">min</span>}
+                                   </span>
+                                 );
+                               })()}
                             </div>
                           )}
 

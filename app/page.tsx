@@ -7,11 +7,11 @@ import Hero from "./components/Hero/Hero";
 
 // Image data for carousel
 const carouselImages = [
-  { src: '/img/CollegeDay.JPG', alt: 'College Day', width: 265, height: 265 },
-  { src: '/img/Prelim.jpg', alt: 'Prelim', width: 324, height: 350 },
-  { src: '/img/SRP.JPG', alt: 'SRP', width: 302, height: 303 },
-  { src: '/img/Assembly.JPG', alt: 'Assembly', width: 300, height: 300 },
-  { src: '/img/VOBoys.jpg', alt: 'VO', width: 299, height: 299 },
+  { src: '/img/CollegeDay.JPG', alt: 'College Day' },
+  { src: '/img/Prelim.jpg', alt: 'Prelim' },
+  { src: '/img/SRP.JPG', alt: 'SRP' },
+  { src: '/img/Assembly.JPG', alt: 'Assembly' },
+  { src: '/img/VOBoys.jpg', alt: 'VO' },
 ];
 
 export default function Home() {
@@ -67,7 +67,7 @@ export default function Home() {
               <time className="font-serif">2024-2025</time>
               <div className="text-lg font-serif">Saint Andrew's Junior College (Singapore)</div>
               <div className="text-md font-sans font-extralight">
-                Recipient of MOE ASEAN Pre-U Scholarship, currently taking Singapore-Cambridge GCE Advanced Levels with 4 H2 Subjects (PCME). Member of Saints Advocate, CCA focused on community service learning.
+                Recipient of MOE ASEAN Pre-U Scholarship; completed Singapore-Cambridge GCE Advanced Levels with 4 H2 Subjects (PCME). Member of Saints Advocate, a CCA focused on community service learning.
               </div>
             </div>
             <hr className="bg-primary" />
@@ -75,20 +75,12 @@ export default function Home() {
           <li>
             <hr className="bg-primary" />
             <div className="timeline-middle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-                className="h-5 w-5"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z"
-                  clipRule="evenodd"
-                />
-              </svg>
+              <div
+                className="h-4 w-4 rounded-full border-2 border-primary bg-base-100"
+                aria-hidden="true"
+              />
             </div>
-            <div className="timeline-start mb-10 md:text-end font-serif px-2">
+            <div className="timeline-start mb-10 md:text-end font-sans px-2">
               <time className="font-serif">2026-2030</time>
               <div className="text-lg font-serif">NUS Business Analytics</div>
               <div className="text-md font-sans font-extralight">
@@ -101,28 +93,31 @@ export default function Home() {
 
       <header className="bg-base-100">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-serif tracking-tight text-gray-900 border rounded-full px-4 py-4">Milestones</h1>
+          <h2 className="text-3xl font-serif tracking-tight text-gray-900 border rounded-full px-4 py-4">Milestones</h2>
         </div>
       </header>
       <Milestones/>
 
       <header className="bg-base-100">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-serif tracking-tight text-gray-900 border rounded-full px-4 py-4">Projects</h1>
+          <h2 className="text-3xl font-serif tracking-tight text-gray-900 border rounded-full px-4 py-4">Projects</h2>
         </div>
       </header>
       <Works/>
 
-      <div className="bg-base-100 flex flex-wrap gap-3 px-6 py-6 flex-row">
-        <div className="carousel rounded-box">
-          {carouselImages.map((image, index) => (
-            <div key={index} className="carousel-item">
+      <div className="bg-base-100 px-6 py-6">
+        <div className="carousel rounded-box gap-3 w-full">
+          {carouselImages.map((image) => (
+            <div
+              key={image.src}
+              className="carousel-item relative h-72 w-72 sm:h-80 sm:w-80 shrink-0 rounded-xl overflow-hidden"
+            >
               <Image
-                width={image.width}
-                height={image.height}
+                fill
+                sizes="(max-width: 640px) 288px, 320px"
                 src={image.src}
                 alt={image.alt}
-                style={{ objectFit: 'cover' }}
+                className="object-cover"
               />
             </div>
           ))}
