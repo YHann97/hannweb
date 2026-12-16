@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 export interface ChartPoint {
   period: string;
@@ -28,21 +28,46 @@ export default function DashboardChart({
   emptyMessage = 'No observations available for this period.',
   ariaLabel,
 }: DashboardChartProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState<{ width: number; height: number }>({
+    width: 760,
+    height: 280,
+  });
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const rect = el.getBoundingClientRect();
+      const nextW = Math.max(240, Math.round(rect.width));
+      const nextH = Math.max(200, Math.round(rect.height));
+      setSize((prev) =>
+        prev.width === nextW && prev.height === nextH ? prev : { width: nextW, height: nextH }
+      );
+    };
+
+    updateSize();
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const validPoints = useMemo(
     () => points.filter((p) => Number.isFinite(p.value)),
     [points]
   );
 
-  const width = 760;
-  const height = 280;
-  const padLeft = 56;
-  const padRight = 18;
-  const padTop = 18;
-  const padBottom = 34;
-  const innerW = width - padLeft - padRight;
-  const innerH = height - padTop - padBottom;
+  const width = size.width;
+  const height = size.height;
+  const isNarrow = width < 460;
+  const padLeft = valueDecimals >= 5 ? 60 : isNarrow ? 46 : 56;
+  const padRight = isNarrow ? 12 : 18;
+  const padTop = 16;
+  const padBottom = 30;
+  const innerW = Math.max(10, width - padLeft - padRight);
+  const innerH = Math.max(10, height - padTop - padBottom);
 
   const { minVal, maxVal, yTicks, xTickIndices, linePath, areaPath, coords } = useMemo(() => {
     if (validPoints.length === 0) {
@@ -90,7 +115,8 @@ export default function DashboardChart({
       yT.push(lo + (range * i) / tickCount);
     }
 
-    const xCount = Math.min(5, validPoints.length);
+    const targetXCount = isNarrow ? 3 : 5;
+    const xCount = Math.min(targetXCount, validPoints.length);
     const xIdx: number[] = [];
     if (xCount === 1) {
       xIdx.push(0);
@@ -110,7 +136,7 @@ export default function DashboardChart({
       areaPath: aPath,
       coords: pts,
     };
-  }, [validPoints, innerW, innerH]);
+  }, [validPoints, innerW, innerH, padLeft, isNarrow]);
 
   const effectiveIndex =
     activeIndex !== null && activeIndex < validPoints.length
@@ -166,7 +192,7 @@ export default function DashboardChart({
 
   if (validPoints.length === 0) {
     return (
-      <div className="h-[280px] sm:h-[320px] w-full flex items-center justify-center rounded-xl border border-dashed border-stone-200 bg-stone-50/60 px-4 text-center">
+      <div className="h-[240px] sm:h-[280px] w-full flex items-center justify-center rounded-xl border border-dashed border-stone-200 bg-stone-50/60 px-4 text-center">
         <p className="text-sm text-stone-500">{emptyMessage}</p>
       </div>
     );
@@ -174,7 +200,7 @@ export default function DashboardChart({
 
   return (
     <div className="w-full">
-      {/* Live inspection readout bar (prevents clipping on narrow screens) */}
+      {/* Live inspection readout bar */}
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2 px-1">
         <div className="flex items-baseline gap-2">
           <span className="text-2xl font-semibold text-stone-900 tabular-nums">
@@ -191,10 +217,12 @@ export default function DashboardChart({
         </div>
       </div>
 
-      <div className="h-[240px] sm:h-[280px] w-full">
+      {/* Measured 1:1 container so SVG text and plot dots never stretch or distort */}
+      <div ref={containerRef} className="h-[240px] sm:h-[280px] w-full">
         <svg
+          width={width}
+          height={height}
           viewBox={`0 0 ${width} ${height}`}
-          preserveAspectRatio="none"
           role="img"
           tabIndex={0}
           aria-label={
@@ -205,7 +233,7 @@ export default function DashboardChart({
           onPointerDown={handlePointerMove}
           onPointerLeave={() => setActiveIndex(null)}
           onKeyDown={handleKeyDown}
-          className="w-full h-full touch-none select-none cursor-crosshair rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900"
+          className="block w-full h-full touch-none select-none cursor-crosshair rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900"
         >
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
@@ -286,7 +314,7 @@ export default function DashboardChart({
               <text
                 key={idx}
                 x={pt.x}
-                y={height - 10}
+                y={height - 8}
                 textAnchor={idx === 0 ? 'start' : idx === validPoints.length - 1 ? 'end' : 'middle'}
                 fill="#78716c"
                 fontSize="11"
