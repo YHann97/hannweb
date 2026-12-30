@@ -11,6 +11,7 @@ export type Observation = {
 };
 
 export type DatasetStatus = 'ok' | 'stale' | 'unavailable';
+export type MarketReadSource = 'direct' | 'neon';
 
 export type DatasetResult = {
   datasetId: string;
@@ -24,6 +25,9 @@ export type DatasetResult = {
   retrievedAt: string | null;
   lastSuccessfulFetchAt: string | null;
   status: DatasetStatus;
+  requestedSource?: MarketReadSource;
+  actualSource?: MarketReadSource;
+  fallbackReason?: string | null;
   errorMessage?: string;
 };
 
