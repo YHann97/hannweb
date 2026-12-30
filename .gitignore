@@ -34,3 +34,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python data engineering pipeline
+.pytest_cache/
+pipeline/.venv/
+pipeline/**/__pycache__/
+pipeline/.pytest_cache/
+pipeline/*.db
+.neon

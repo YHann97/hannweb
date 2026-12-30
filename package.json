@@ -6,11 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "data:check": "tsx scripts/data-check.ts",
+    "data:parity": "tsx scripts/verify-parity.ts",
     "test:market": "tsx --test tests/market-calculations.test.ts"
   },
   "dependencies": {
+    "@neon/config": "^1.19.0",
+    "@neon/env": "^2.1.32",
+    "@neondatabase/serverless": "^1.2.2",
     "csv-parse": "^7.0.3",
     "exceljs": "^4.4.0",
     "next": "16.2.6",

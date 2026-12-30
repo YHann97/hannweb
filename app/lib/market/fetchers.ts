@@ -15,7 +15,12 @@ import {
   parseWorldBankMonthPeriod,
   toYearMonth,
 } from './calculations';
-import type { DashboardMarketPayload, DatasetResult, Observation } from './types';
+import {
+  getRequestedMarketReadSource,
+  readDatasetFromNeon,
+  sanitizeFallbackReason,
+} from './neon-reader';
+import type { DashboardMarketPayload, DatasetResult, MarketReadSource, Observation } from './types';
 
 const lastKnownGood = new Map<string, DatasetResult>();
 
@@ -108,31 +113,69 @@ async function withSnapshotFallback(
   datasetId: string,
   fallbackMeta: Omit<
     DatasetResult,
-    'observations' | 'sourceUpdatedAt' | 'retrievedAt' | 'lastSuccessfulFetchAt' | 'status'
+    | 'observations'
+    | 'sourceUpdatedAt'
+    | 'retrievedAt'
+    | 'lastSuccessfulFetchAt'
+    | 'status'
+    | 'requestedSource'
+    | 'actualSource'
+    | 'fallbackReason'
   >,
-  loader: () => Promise<{ observations: Observation[]; sourceUpdatedAt: string | null }>
+  directLoader: () => Promise<{ observations: Observation[]; sourceUpdatedAt: string | null }>
 ): Promise<DatasetResult> {
   const nowIso = new Date().toISOString();
+  const requestedSource: MarketReadSource = getRequestedMarketReadSource();
+  const cacheKey = `${datasetId}:${requestedSource}`;
+
+  let actualSource: MarketReadSource = 'direct';
+  let fallbackReason: string | null = null;
+
   try {
-    const { observations, sourceUpdatedAt } = await loader();
+    let loaded: { observations: Observation[]; sourceUpdatedAt: string | null };
+
+    if (requestedSource === 'neon') {
+      try {
+        const neonData = await readDatasetFromNeon(datasetId);
+        loaded = {
+          observations: neonData.observations,
+          sourceUpdatedAt: neonData.sourceUpdatedAt,
+        };
+        actualSource = 'neon';
+      } catch (neonErr) {
+        fallbackReason = sanitizeFallbackReason(neonErr);
+        console.warn(`Neon read for ${datasetId} failed, falling back to direct:`, fallbackReason);
+        loaded = await directLoader();
+        actualSource = 'direct';
+      }
+    } else {
+      loaded = await directLoader();
+      actualSource = 'direct';
+    }
+
     const result: DatasetResult = {
       ...fallbackMeta,
-      observations,
-      sourceUpdatedAt,
+      observations: loaded.observations,
+      sourceUpdatedAt: loaded.sourceUpdatedAt,
       retrievedAt: nowIso,
       lastSuccessfulFetchAt: nowIso,
       status: 'ok',
+      requestedSource,
+      actualSource,
+      fallbackReason,
     };
-    lastKnownGood.set(datasetId, result);
+    lastKnownGood.set(cacheKey, result);
     return result;
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown ingestion error';
-    const prior = lastKnownGood.get(datasetId);
+    const prior = lastKnownGood.get(cacheKey);
     if (prior) {
       return {
         ...prior,
         retrievedAt: nowIso,
         status: 'stale',
+        requestedSource,
+        fallbackReason,
         errorMessage: message,
       };
     }
@@ -143,6 +186,9 @@ async function withSnapshotFallback(
       retrievedAt: nowIso,
       lastSuccessfulFetchAt: null,
       status: 'unavailable',
+      requestedSource,
+      actualSource,
+      fallbackReason,
       errorMessage: message,
     };
   }
